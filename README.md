@@ -1,4 +1,4 @@
-# UCL (ucl)
+# UCL
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,108 +64,117 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-University College London (UCL) is a public research university in London, United Kingdom, and a member of the Russell Group. This profile is a re-assessment: UCL's flagship developer surface, **UCL API** (uclapi.com) — a student-built, ISD-backed, open-source, OAuth2-secured platform exposing room bookings, timetables, staff search, desktop and study-space availability and workspaces — was genuinely UCL's own engineering, and **as of 2026-08-19 the entire estate is retired**: uclapi.com, api.uclapi.com, docs.uclapi.com and status.uclapi.com all fail to complete a TCP connection on port 80 or 443. What remains is almost entirely bought rather than built. Every surface below carries an `x-operator` recording who actually runs it.
+University College London (UCL) is a public research university in London, United Kingdom, and a member of the Russell Group. UCL is the clearest illustration in this cohort of why a university is a federation of buyers rather than a producer of APIs. Its flagship developer surface, UCL API (uclapi.com) — a student-built, ISD-backed, open-source, OAuth2-secured platform exposing room bookings, timetables, staff search, desktop and study-space availability and workspaces — was genuinely UCL's own engineering, and as of 2026-08-19 its entire estate is gone: uclapi.com, api.uclapi.com, docs.uclapi.com and status.uclapi.com all fail to complete a TCP connection on either port 80 or 443. The source repository remains public and unarchived (github.com/uclapi/uclapi, last pushed 2026-05-06); the OpenAPI repository was archived in 2021. What remains is almost entirely bought, not built. UCL Discovery, the open-access institutional repository, is the one institution-operated machine-readable surface left standing: EPrints on UCL's own domain with an OAI-PMH endpoint, currently behind a Cloudflare challenge. Everything else is a tenancy — the UCL Research Data Repository is Figshare (rdr.ucl.ac.uk CNAMEs to figshare.com, UCL's data addressed as institution=549 on Figshare's shared host), UCL Profiles is Symplectic Elements (profiles.ucl.ac.uk CNAMEs to ucl.discovery.symplectic.org), library discovery is Ex Libris Primo VE, site search is Funnelback, and even UCL's UK Access Management Federation identity provider — the one class of surface a university is supposed to operate by definition — resolves its SAML SSO to OpenAthens rather than to a UCL host. UCL owns the entityID, the ucl.ac.uk scope and the DataCite DOI prefix 10.5522; vendors run the services underneath them. No central developer portal, no open data portal and no publicly callable institution-operated API were found in this pass.
 
-- APIs.json: https://raw.githubusercontent.com/api-evangelist/ucl/refs/heads/main/apis.yml
-- Run it with Naftiko: https://github.com/naftiko/fleet?utm_source=api-evangelist&utm_medium=readme&utm_campaign=ucl-api-evangelist&utm_content=repo
+**Areas:** Education · Higher Education · University · United Kingdom · London · Russell Group · Research · Open Access · Research Data · Research Repository · Library · Identity Federation
 
-## Type
+## UCL on APIs.io
 
-- Index
-- Consumer
-- 3rd-Party
+Everything profiled for UCL is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/ucl/](https://apis.io/providers/ucl/)** — or go straight to one of the APIs or properties below.
 
-## Category
+### APIs (6)
 
-- Public Research University (`x-type: university`)
+- [UCL Discovery — OAI-PMH](https://apis.io/apis/ucl/discovery-oai/) — UCL Discovery is UCL's open-access institutional repository of research outputs, running EPrints on UCL's own registrable domain, and it exposes an OAI-PMH…
+- [UCL Research Data Repository (Figshare tenancy)](https://apis.io/apis/ucl/research-data-repository/) — The UCL Research Data Repository is UCL's institutional data repository, used to deposit, archive, publish and mint DOIs for research datasets. The data,…
+- [UCL Profiles / IRIS (Symplectic Elements tenancy)](https://apis.io/apis/ucl/profiles/) — UCL Profiles is UCL's public research-information and researcher-profile directory, successor to the IRIS research portal (iris.ucl.ac.uk now redirects to…
+- [UCL Library Discovery (Ex Libris Primo VE tenancy)](https://apis.io/apis/ucl/library-discovery/) — UCL Library Services runs its catalog and discovery layer on Ex Libris Primo VE, at an institution-specific view on Ex Libris' shared host:…
+- [UCL site search (Funnelback tenancy)](https://apis.io/apis/ucl/site-search/) — UCL's website and module-catalogue search runs on Funnelback (Squiz) at search2.ucl.ac.uk, on UCL's own registrable domain. It is the only surface in this…
+- [UCL Identity Provider — UK Access Management Federation](https://apis.io/apis/ucl/identity-federation/) — UCL is a registered Identity Provider in the UK Access Management Federation (Jisc), and by extension in eduGAIN. Its SAML metadata is published in the…
 
-## Tags
+### Published properties
 
-Education, Higher Education, University, United Kingdom, London, Russell Group, Research, Open Access, Research Data, Research Repository, Library, Identity Federation, Research Computing, Course Catalog
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-## Surfaces
+#### Vocabulary (1)
 
-Operator attribution is settled before any contract is saved. `institution` means UCL runs the thing; `tenant` means the data is UCL's but a vendor wrote and runs the contract.
+The provider's domain terms, defined.
 
-| Surface | Operator | Vendor | Probe |
-|---|---|---|---|
-| [UCL Discovery — OAI-PMH](https://discovery.ucl.ac.uk/) | `institution` | — | 403 |
-| [UCL Research Data Repository (Figshare tenancy)](https://rdr.ucl.ac.uk/) | `tenant` | Figshare | 202 |
-| [UCL Profiles / IRIS (Symplectic Elements tenancy)](https://profiles.ucl.ac.uk/) | `tenant` | Symplectic (Digital Science) | 200 |
-| [UCL Library Discovery (Ex Libris Primo VE tenancy)](https://ucl.primo.exlibrisgroup.com/discovery/search?vid=44UCL_INST:UCL_VU2) | `tenant` | Ex Libris (Clarivate) | 200 |
-| [UCL site search (Funnelback tenancy)](https://search2.ucl.ac.uk/) | `tenant` | Funnelback (Squiz) | 200 |
-| [UCL Identity Provider — UK Access Management Federation](https://www.ukfederation.org.uk/) | `tenant` | OpenAthens (Jisc / EBSCO) | 200 |
+- [UCL API Vocabulary](https://apis.io/vocabularies/ucl/ucl-vocabulary/)
 
-No vendor contract is saved under this institution. In particular the Figshare contract that 25 universities in this catalog were previously credited with authoring is **not** stored here — the UCL Research Data Repository is recorded as a Figshare tenancy instead (rdr.ucl.ac.uk CNAMEs to figshare.com; UCL's holdings are addressed as `institution=549` on Figshare's shared host).
+#### Security (1)
 
-## Retired
+Authentication, trust centre, and vulnerability disclosure.
 
-UCL API's 7 OpenAPIs, 14 Postman/OpenCollection files, agent-access contract and every schema, example, rule, vocabulary and scope derived from them were removed. The source repositories stay public and are kept as pointers:
+- [Ucl Domain Security](https://apis.io/security/ucl/ucl-domain-security/)
 
-- https://github.com/uclapi/uclapi — live, last pushed 2026-05-06, not archived
-- https://github.com/uclapi/uclapi-openapi — **archived** since 2021
+#### Plans and pricing (1)
 
-One further UCL-authored OpenAPI exists (github.com/UCL/isenseflu-openapi, © 2019 UCL, GPL-3.0) but it declares no `servers[]` and every candidate deployment host is dead, so it was not registered as a surface.
+Published plans, tiers and prices.
 
-## Domain standards (education regime)
+- [Ucl Plans Pricing](https://apis.io/plans/ucl/ucl-plans-pricing/)
 
-See [conformance/ucl-education-standards-conformance.yml](conformance/ucl-education-standards-conformance.yml). Evidenced: **oai-pmh** (UCL Discovery, institution-operated, confirmed via re3data r3d100012417), **shibboleth** and **saml** (UCL IdP registered in the UK Access Management Federation since 2009, entityID `https://shib-idp.ucl.ac.uk/shibboleth`, scope `ucl.ac.uk` — note the SSO endpoints resolve to OpenAthens, not to UCL), and **datacite** (UCL's own client BL.UCLD, DOI prefix 10.5522). Not evidenced and not claimed: scim, lti, oneroster, ed-fi, caliper, qti, orcid, crossref.
+#### Rate limits (1)
 
-## Coverage
+Published request limits.
 
-State: **covered** — `no_institution_operated_api`
+- [Ucl Rate Limits](https://apis.io/rate-limits/ucl/ucl-rate-limits/)
 
-UCL publishes no institution-operated, publicly callable API. Its one genuinely institution-operated machine-readable surface is the UCL Discovery OAI-PMH endpoint, which is live but sits behind a Cloudflare challenge (403) and could not be read unattended. Every other surface found is a vendor tenancy: Figshare, Symplectic, Ex Libris, Funnelback and OpenAthens. UCL API (uclapi.com), which WAS UCL's own engineering and the strongest university developer surface in this catalog, is fully retired — no TCP connection completes on uclapi.com, api.uclapi.com, docs.uclapi.com or status.uclapi.com. Its 12 contracts and every artifact derived from them were removed; the source repositories are kept as pointers. One further UCL-authored OpenAPI exists (github.com/UCL/isenseflu-openapi, '(c) 2019 UCL', GPL-3.0) but it declares no servers[] and every candidate deployment host is dead, so it was NOT registered as a surface. This is a correct thin profile: the absence is the finding, and the score should fall accordingly.
+#### FinOps (1)
 
-## Plans
+What the API costs to run, by operation.
 
-See [plans/ucl-plans-pricing.yml](plans/ucl-plans-pricing.yml). UCL is non-commercial; no API is sold.
+- [Ucl Finops](https://apis.io/finops/ucl/ucl-finops/)
 
-## Rate Limits
+## Where to find this API
 
-See [rate-limits/ucl-rate-limits.yml](rate-limits/ucl-rate-limits.yml).
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
-## FinOps
+- [Website](https://www.ucl.ac.uk/)
+- [Documentation](https://www.ucl.ac.uk/library/open-science-research-support/research-data-management)
+- [Support](https://www.ucl.ac.uk/isd/)
+- [Blog](https://medium.com/feed/ucl-api)
+- [Privacy policy](https://www.ucl.ac.uk/legal-services/privacy)
+- [GitHub](https://github.com/UCL)
 
-See [finops/ucl-finops.yml](finops/ucl-finops.yml).
+## API Evangelist rating
 
-## Timestamps
+**Kin Score 19.7** — emerging · rubric 0.24.0 · scored 2026-10-17
 
-- Created: 2026-06-03
-- Modified: 2026-08-19
+| Facet | Score |
+|---|---|
+| Discoverability | 62.5 |
+| Contract quality | 4.4 |
+| Contract governance | 0.0 |
+| Operational transparency | 23.7 |
+| Developer ergonomics | 16.7 |
+| Access clarity | 15.8 |
 
-## Common Properties
+**Agent readiness 0.6** — human-only
 
-- Website: https://www.ucl.ac.uk/
-- GitHubOrganization: https://github.com/UCL
-- GitHub: https://github.com/uclapi
-- SourceCode: https://github.com/uclapi/uclapi
-- License (MIT): https://github.com/uclapi/uclapi/blob/master/LICENSE
-- ResearchRepository (UCL Discovery (open access, institution-operated)): https://discovery.ucl.ac.uk/
-- ResearchRepository (UCL Research Data Repository (Figshare tenancy)): https://rdr.ucl.ac.uk/
-- LibraryCatalog (UCL Library Discovery (Ex Libris Primo VE tenancy)): https://ucl.primo.exlibrisgroup.com/discovery/search?vid=44UCL_INST:UCL_VU2
-- CourseCatalog (UCL Module Catalogue): https://www.ucl.ac.uk/module-catalogue/
-- IdentityFederation (UK Access Management Federation metadata (entityID https://shib-idp.ucl.ac.uk/shibboleth)): http://metadata.ukfederation.org.uk/ukfederation-metadata.xml
-- ResearchComputing (UCL Research Computing documentation (Myriad, Kathleen)): https://www.rc.ucl.ac.uk/docs/
-- ResearchComputing (UCL Centre for Advanced Research Computing): https://www.ucl.ac.uk/advanced-research-computing
-- AIPolicy (UCL Generative AI Hub): https://www.ucl.ac.uk/teaching-learning/generative-ai-hub
-- Support: https://www.ucl.ac.uk/isd/
-- Documentation: https://www.ucl.ac.uk/library/open-science-research-support/research-data-management
-- PrivacyPolicy: https://www.ucl.ac.uk/legal-services/privacy
-- DataProtection: https://www.ucl.ac.uk/data-protection/
-- Blog: https://medium.com/feed/ucl-api
-- LinkedIn: https://uk.linkedin.com/company/uclapi
-- Conformance: conformance/ucl-education-standards-conformance.yml
-- DomainSecurity: security/ucl-domain-security.yml
-- Plans: plans/ucl-plans-pricing.yml
-- RateLimits: rate-limits/ucl-rate-limits.yml
-- FinOps: finops/ucl-finops.yml
-- Review: review.yml
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | — |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | — |
+| Idempotency | — |
+| Error Semantics | — |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
 
-## Notes
+**Regulatory alignment 14.7** — Education & Research
 
-All entries reflect publicly verifiable sources only; no endpoints or credentials were invented. Every pointer in this repository was fetched on 2026-08-19 and returned HTTP 200. Two live surfaces answer with a bot challenge rather than content and are graded live, not dead: discovery.ucl.ac.uk returns a Cloudflare interstitial (403) and rdr.ucl.ac.uk returns an AWS WAF challenge (202). This is a correct thin profile — UCL publishes no institution-operated, publicly callable API, and the absence is the finding.
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/ucl/](https://apis.io/providers/ucl/).
 
-## Maintainers
+## How this profile is made
 
-- Kin Lane — kin@apievangelist.com
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for UCL: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/ucl/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
